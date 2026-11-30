@@ -4,9 +4,28 @@
 
 using namespace std;
 
+// Function Definitions
+
 void registration()
 {
-    cout << "Customer Registration Selected!" << endl;
+    string name, username, password;
+
+    cout << "===== CUSTOMER REGISTRATION =====" << endl;
+
+    cout << "Enter your name: ";
+    cin.ignore();
+    getline(cin, name);
+
+    cout << "Enter username: ";
+    cin >> username;
+
+    cout << "Enter password: ";
+    cin >> password;
+
+    cout << "Registration Details Entered Successfully!" << endl;
+
+    cout << "Name: " << name << endl;
+    cout << "Username: " << username << endl;
 }
 
 void customerLogin()
@@ -19,6 +38,7 @@ void adminLogin()
     cout << "Admin Login Selected!" << endl;
 }
 
+
 int main()
 {
     int choice;
@@ -26,7 +46,7 @@ int main()
     do
     {
         cout << "\n========================" << endl;
-        cout << "       CINEVAULT      " << endl;
+        cout << "       CINEVAULT     " << endl;
         cout << "========================" << endl;
 
         cout << "1. Customer Registration" << endl;
@@ -34,7 +54,7 @@ int main()
         cout << "3. Admin Login" << endl;
         cout << "4. Exit" << endl;
 
-        cout << "Enter your choice: ";
+        cout << "\nEnter your choice: ";
         cin >> choice;
 
         switch(choice)
@@ -52,7 +72,7 @@ int main()
                 break;
 
             case 4:
-                cout << "Thank you for using Cineault!" << endl;
+                cout << "Thank you for using Sign World!" << endl;
                 break;
 
             default:
