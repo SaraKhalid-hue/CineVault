@@ -1,10 +1,12 @@
-#include <string>
-
+#include<string>
+using namespace std;
 void displayAvailableMovies();
-void displayMovieNames(std::string movies[], int size);
+void displayMovieNames(string movies[], int size);
 void displayMovieDetails();
 void addMovie();
 void updateMovie();
 void removeMovie();
+int selectMovie();
+void displayMovieShowtimes(int movieIndex);
 void saveMovies();
 void loadMovies();
