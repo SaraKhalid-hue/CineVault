@@ -10,7 +10,7 @@ void registration()
 {
     string name, username, password;
 
-    cout << "===== CUSTOMER REGISTRATION =====" << endl;
+    cout << "\n===== CUSTOMER REGISTRATION =====" << endl;
 
     cout << "Enter your name: ";
     cin.ignore();
@@ -22,22 +22,39 @@ void registration()
     cout << "Enter password: ";
     cin >> password;
 
-    cout << "Registration Details Entered Successfully!" << endl;
+    // Saving customer details in file
 
-    cout << "Name: " << name << endl;
-    cout << "Username: " << username << endl;
+    ofstream customerFile("customers.txt", ios::app);
+
+    if(customerFile.is_open())
+    {
+        customerFile << name << endl;
+        customerFile << username << endl;
+        customerFile << password << endl;
+
+        customerFile.close();
+
+        cout << "\nRegistration Successful!" << endl;
+        cout << "Your details have been saved." << endl;
+    }
+    else
+    {
+        cout << "\nError opening file!" << endl;
+    }
 }
 
 void customerLogin()
 {
-    cout << "Customer Login Selected!" << endl;
+    cout << "\nCustomer Login Selected!" << endl;
 }
 
 void adminLogin()
 {
-    cout << "Admin Login Selected!" << endl;
+    cout << "\nAdmin Login Selected!" << endl;
 }
-// main function
+
+
+// Main Function
 
 int main()
 {
@@ -46,7 +63,7 @@ int main()
     do
     {
         cout << "\n========================" << endl;
-        cout << "       CINEVAULT     " << endl;
+        cout << "       SIGN WORLD       " << endl;
         cout << "========================" << endl;
 
         cout << "1. Customer Registration" << endl;
