@@ -17,16 +17,24 @@ int main(){
 
     for(int x=0;x<row;x++){
         for(int y=0;y<col;y++){
-            cout<<"["<<totalSeats[x][y]<<"]"<<" "<<"["<<setw(2)<<x*col+y+1<<"]"<<"    ";
+
+            if(totalSeats[x][y]==0){
+                cout<<"[A]";                             // A = Available
+            }                                            // B = Booked
+            else{
+                cout<<"[B]";
+            }
+
+            cout<<" "<<"["<<setw(2)<<x*col+y+1<<"]"<<"    ";
+        
             
         } cout<<endl;
         }  cout<<endl;
 
-    
 
     cout<<"How many seats you want to book?   ";
     cin>>Seats;
-    cout<<endl<<endl;  
+    cout<<endl;
     int SeatsToBeBooked = Seats;
 
 if(SeatsToBeBooked < 1 || SeatsToBeBooked > 50){
@@ -73,8 +81,14 @@ else{
 
 
     for(int x=0;x<row;x++){
-        for(int y=0;y<col;y++){
-            cout<<totalSeats[x][y]<<"  ";
+        for(int y=0;y<col;y++){ 
+
+            if(totalSeats[x][y]==0){
+                cout<<left<<setw(14)<<"[Available]   ";
+
+            }else{
+                cout<<left<<setw(14)<<"[Booked]   ";
+            }
         } cout<<endl;
         }  cout<<endl;
  }
