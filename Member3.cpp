@@ -1,4 +1,5 @@
 #include <iostream>
+#include <iomanip>
 #include "member2.h"
 #include "Admin.h"
 
@@ -9,14 +10,15 @@ int main(){
     int Seats;       // number of seats to book
     int const row = 5;      //No. of Rows 
     int const col = 10;     //No. of Columns
-    int totalSeats[row][col]={}  ;    // 0 = Available    // 1 = Booked
+    int totalSeats[row][col]={}  ;     // 0 = Available    // 1 = Booked
     int count = 0;         //counting booked seats
 
-    cout<<"\n======Cinema Ticket Booking System======\n\n";
+    cout<<"\n====== Cinema Ticket Booking System ======\n\n";
 
     for(int x=0;x<row;x++){
         for(int y=0;y<col;y++){
-            cout<<totalSeats[x][y]<<"  ";
+            cout<<"["<<totalSeats[x][y]<<"]"<<" "<<"["<<setw(2)<<x*col+y+1<<"]"<<"    ";
+            
         } cout<<endl;
         }  cout<<endl;
 
@@ -24,11 +26,11 @@ int main(){
 
     cout<<"How many seats you want to book?   ";
     cin>>Seats;
-    cout<<endl<<endl;
+    cout<<endl<<endl;  
     int SeatsToBeBooked = Seats;
 
 if(SeatsToBeBooked < 1 || SeatsToBeBooked > 50){
-        cout<<"Not Available "<<endl;
+        cout<<"Not Available ";
  }
 
 else{
@@ -65,7 +67,7 @@ else{
             }
         }
     }  
-    
+     
     
     cout<<"Total Seats Booked : "<<count<<endl<<endl;
 
