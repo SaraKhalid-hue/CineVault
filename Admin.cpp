@@ -43,10 +43,58 @@ void registration()
     }
 }
 
+
 void customerLogin()
 {
-    cout << "\nCustomer Login Selected!" << endl;
+    string username, password;
+    string savedName, savedUsername, savedPassword;
+
+    bool found = false;
+
+    cout << "\n===== CUSTOMER LOGIN =====" << endl;
+
+    cout << "Enter username: ";
+    cin >> username;
+
+    cout << "Enter password: ";
+    cin >> password;
+
+    // Reading customer details from file
+
+    ifstream customerFile("customers.txt");
+
+    if(customerFile.is_open())
+    {
+        while(getline(customerFile, savedName) &&
+              getline(customerFile, savedUsername) &&
+              getline(customerFile, savedPassword))
+        {
+            if(username == savedUsername &&
+               password == savedPassword)
+            {
+                found = true;
+                break;
+            }
+        }
+
+        customerFile.close();
+
+        if(found)
+        {
+            cout << "\nLogin Successful!" << endl;
+            cout << "Welcome to Sign World!" << endl;
+        }
+        else
+        {
+            cout << "\nInvalid Username or Password!" << endl;
+        }
+    }
+    else
+    {
+        cout << "\nNo customer records found!" << endl;
+    }
 }
+
 
 void adminLogin()
 {
@@ -63,7 +111,7 @@ int main()
     do
     {
         cout << "\n========================" << endl;
-        cout << "       SIGN WORLD       " << endl;
+        cout << "       CINEVAULT       " << endl;
         cout << "========================" << endl;
 
         cout << "1. Customer Registration" << endl;
@@ -89,7 +137,7 @@ int main()
                 break;
 
             case 4:
-                cout << "Thank you for using Sign World!" << endl;
+                cout << "Thank you for using CINEVAULT!" << endl;
                 break;
 
             default:
