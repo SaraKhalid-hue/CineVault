@@ -7,30 +7,75 @@ using namespace std;
 int main(){                          
     int seatnum;     //Seat number
     int Seats;       // number of seats to book
-    int totalSeats[5]={1,0,0,1,0};  // 0 = Available    // 1 = Booked
+    int const row = 5;      //No. of Rows 
+    int const col = 10;     //No. of Columns
+    int totalSeats[row][col]={}  ;    // 0 = Available    // 1 = Booked
+    int count = 0;         //counting booked seats
+
+    cout<<"\n======Cinema Ticket Booking System======\n\n";
+
+    for(int x=0;x<row;x++){
+        for(int y=0;y<col;y++){
+            cout<<totalSeats[x][y]<<"  ";
+        } cout<<endl;
+        }  cout<<endl;
+
     
 
     cout<<"How many seats you want to book?   ";
     cin>>Seats;
+    cout<<endl<<endl;
     int SeatsToBeBooked = Seats;
+
+if(SeatsToBeBooked < 1 || SeatsToBeBooked > 50){
+        cout<<"Not Available "<<endl;
+ }
+
+else{
     
     for(int x=0;x<SeatsToBeBooked;x++){
          cout<<"Select the seat no.   ";          
          cin>>seatnum;
 
-    if(seatnum<1 || seatnum>5){ 
-        cout<<"Not Available<<endl;";
-    }
-    else if(totalSeats[seatnum-1]==1){
-        cout<<"Already Booked"<<endl;
-    }
-    else if(totalSeats[seatnum-1]==0){
-        cout<<"Seat Booked Successfully"<<endl;
-        totalSeats[seatnum-1]=1;
-    } 
-        
-    }    
+       
+        if(seatnum<1 || seatnum>50){ 
+             cout<<"Not Available"<<endl<<endl;
+            } 
     
+        else{
+                 int rowIndex = (seatnum-1) / col ; 
+                 int columnIndex = (seatnum-1) % col ;
+
+            if(totalSeats[rowIndex][columnIndex]==1){
+                cout<<"Already Booked"<<endl<<endl;
+                 }  
+    
+            else if(totalSeats[rowIndex][columnIndex]==0){
+                  cout<<"Seat Booked Successfully"<<endl<<endl;
+                  totalSeats[rowIndex][columnIndex]= 1;
+                 } 
+            }
+    
+    }   
+
+    for(int x=0;x<row;x++){
+        for(int y=0;y<col;y++){
+            if( totalSeats[x][y]==1){
+                count = count + 1;
+            }
+        }
+    }  
+    
+    
+    cout<<"Total Seats Booked : "<<count<<endl<<endl;
+
+
+    for(int x=0;x<row;x++){
+        for(int y=0;y<col;y++){
+            cout<<totalSeats[x][y]<<"  ";
+        } cout<<endl;
+        }  cout<<endl;
+ }
 
     return 0;
 }
