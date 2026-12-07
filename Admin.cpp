@@ -98,7 +98,28 @@ void customerLogin()
 
 void adminLogin()
 {
-    cout << "\nAdmin Login Selected!" << endl;
+    string adminUsername, adminPassword;
+
+    cout << "\n===== ADMIN LOGIN =====" << endl;
+
+    cout << "Enter admin username: ";
+    cin >> adminUsername;
+
+    cout << "Enter admin password: ";
+    cin >> adminPassword;
+
+    // Checking admin details
+
+    if(adminUsername == "admin123" &&
+       adminPassword == "admin786")
+    {
+        cout << "\nAdmin Login Successful!" << endl;
+        cout << "Welcome Admin!" << endl;
+    }
+    else
+    {
+        cout << "\nInvalid Admin Details!" << endl;
+    }
 }
 
 
@@ -137,7 +158,7 @@ int main()
                 break;
 
             case 4:
-                cout << "Thank you for using CINEVAULT!" << endl;
+                cout << "Thank you for using Sign World!" << endl;
                 break;
 
             default:
