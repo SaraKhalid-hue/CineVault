@@ -12,6 +12,8 @@ int main(){
     int const col = 10;     //No. of Columns
     int totalSeats[row][col]={}  ;     // 0 = Available    // 1 = Booked
     int count = 0;         //counting booked seats
+    int ticketPrice = 1000;
+    int TotalPrice = 0;
 
     cout<<"\n====== Cinema Ticket Booking System ======\n\n";
 
@@ -61,13 +63,15 @@ else{
                  }  
     
             else if(totalSeats[rowIndex][columnIndex]==0){
-                  cout<<"Seat Booked Successfully"<<endl<<endl;
+                cout<<"Successfully Booked "<<endl;
+                TotalPrice = TotalPrice + ticketPrice;
+                  cout<<"Total Price : "<< TotalPrice<<endl<<endl;
+
                   totalSeats[rowIndex][columnIndex]= 1;
                  } 
             }
     
     }   
-
     for(int x=0;x<row;x++){
         for(int y=0;y<col;y++){
             if( totalSeats[x][y]==1){
@@ -75,10 +79,8 @@ else{
             }
         }
     }  
-     
-    
-    cout<<"Total Seats Booked : "<<count<<endl<<endl;
-
+    cout<<"Total Seats Booked : "<<count<<endl;
+    cout<<"Total Price : "<<TotalPrice <<endl<<endl;
 
     for(int x=0;x<row;x++){
         for(int y=0;y<col;y++){ 
@@ -91,7 +93,5 @@ else{
             }
         } cout<<endl;
         }  cout<<endl;
- }
-
-    return 0;
+    }return 0;
 }
