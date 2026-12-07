@@ -15,6 +15,7 @@ int main(){
     int ticketPrice = 1000;
     int TotalPrice = 0;
 
+
     cout<<"\n====== Cinema Ticket Booking System ======\n\n";
 
     for(int x=0;x<row;x++){
@@ -38,6 +39,8 @@ int main(){
     cin>>Seats;
     cout<<endl;
     int SeatsToBeBooked = Seats;
+     int BookedSeats[SeatsToBeBooked];
+     int SuccessfullyBooked = 0;
 
 if(SeatsToBeBooked < 1 || SeatsToBeBooked > 50){
         cout<<"Not Available ";
@@ -66,8 +69,11 @@ else{
                 cout<<"Successfully Booked "<<endl;
                 TotalPrice = TotalPrice + ticketPrice;
                   cout<<"Total Price : "<< TotalPrice<<endl<<endl;
-
+                  
                   totalSeats[rowIndex][columnIndex]= 1;
+
+                  BookedSeats[SuccessfullyBooked] = seatnum;
+                  SuccessfullyBooked ++ ;
                  } 
             }
     
@@ -81,6 +87,7 @@ else{
     }  
     cout<<"Total Seats Booked : "<<count<<endl;
     cout<<"Total Price : "<<TotalPrice <<endl<<endl;
+   
 
     for(int x=0;x<row;x++){
         for(int y=0;y<col;y++){ 
