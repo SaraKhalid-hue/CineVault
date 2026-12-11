@@ -2,48 +2,78 @@
 #include <iostream>
 #include <string>
 #include <fstream>
+#include <sstream>
+#include "member2.h"
+
 using namespace std;
 
-// Function declarations
-void displayAvailableMovies();
-void displayMovieNames(string movies[], int size);
-void displayMovieDetails();
-void addMovie();
-void updateMovie();
-void removeMovie();
-int selectMovie();
-void displayMovieShowtimes(int movieIndex);
-int selectShowtime(int movieIndex);
-void saveMovies();
-void loadMovies();
-
-// Arrays
 const int MAX_MOVIES = 100;
+const int MAX_SHOWTIMES = 5;
 
 string movieNames[MAX_MOVIES];
 string movieGenres[MAX_MOVIES];
 int movieDurations[MAX_MOVIES];
-string movieShowtimes[MAX_MOVIES][3];
+
+string movieShowtimes[MAX_MOVIES][MAX_SHOWTIMES];
+int showtimeCount[MAX_MOVIES];
 
 int movieCount = 0;
 
-
-// FEATURE 1: Display Available Movies
-void displayAvailableMovies()
+// Read a number from the user
+int readNumber(string message)
 {
-    cout << "\n===== AVAILABLE MOVIES =====\n";
+    string input;
+    int number;
 
-    if (movieCount == 0)
+    cout << message;
+    getline(cin, input);
+
+    stringstream ss(input);
+
+    if (ss >> number)
     {
-        cout << "No movies available!\n";
-        return;
+        return number;
     }
 
-    displayMovieNames(movieNames, movieCount);
+    return -1;
 }
 
+// Load five default movies
+void setDefaultMovies()
+{
+    movieCount = 5;
 
-// FEATURE 2: Display Movie Names
+    movieNames[0] = "Lord Of The Rings";
+    movieNames[1] = "Harry Potter";
+    movieNames[2] = "Avengers";
+    movieNames[3] = "How To Train Your Dragon";
+    movieNames[4] = "World War Z";
+
+    movieGenres[0] = "Fantasy";
+    movieGenres[1] = "Fantasy";
+    movieGenres[2] = "Action";
+    movieGenres[3] = "Animation";
+    movieGenres[4] = "Horror";
+
+    movieDurations[0] = 178;
+    movieDurations[1] = 152;
+    movieDurations[2] = 143;
+    movieDurations[3] = 98;
+    movieDurations[4] = 116;
+
+    for (int i = 0; i < movieCount; i++)
+    {
+        movieShowtimes[i][0] = "10:00 AM";
+        movieShowtimes[i][1] = "02:00 PM";
+        movieShowtimes[i][2] = "06:00 PM";
+
+        showtimeCount[i] = 3;
+    }
+
+    saveMovies();
+}
+
+// Feature 2: Display movie names
 void displayMovieNames(string movies[], int size)
 {
     for (int i = 0; i < size; i++)
@@ -52,138 +82,136 @@ void displayMovieNames(string movies[], int size)
     }
 }
 
-
-// FEATURE 3: Display Movie Details
-void displayMovieDetails()
+// Feature 1: Display available movies
+// This function displays ONLY movie names
+void displayAvailableMovies()
 {
-    cout << "\n===== MOVIE DETAILS =====\n";
+    cout << "\n===== AVAILABLE MOVIES =====\n";
 
-    for (int i = 0; i < movieCount; i++)
-    {
-        cout << "\nMovie Number: " << i + 1 << endl;
-        cout << "Name: " << movieNames[i] << endl;
-        cout << "Genre: " << movieGenres[i] << endl;
-        cout << "Duration: " << movieDurations[i] << " minutes\n";
-    }
+    displayMovieNames(movieNames, movieCount);
 }
 
+// Feature 3: Display movie details
+void displayMovieDetails()
+{
+    displayAvailableMovies();
 
-// FEATURE 4: Add New Movie
+    int choice = readNumber("\nEnter movie number: ");
+
+    if (choice < 1 || choice > movieCount)
+    {
+        cout << "Invalid movie number." << endl;
+        return;
+    }
+
+    int index = choice - 1;
+
+    cout << "\n===== MOVIE DETAILS =====\n";
+    cout << "Movie Name: " << movieNames[index] << endl;
+    cout << "Genre: " << movieGenres[index] << endl;
+    cout << "Duration: " << movieDurations[index]
+         << " minutes" << endl;
+}
+
+// Feature 4: Add a new movie
 void addMovie()
 {
     if (movieCount >= MAX_MOVIES)
     {
-        cout << "Movie list is full!\n";
+        cout << "Movie list is full." << endl;
         return;
     }
 
-    cout << "\n===== ADD NEW MOVIE =====\n";
+    string name;
+    string genre;
 
-    cout << "Enter movie name: ";
-    getline(cin, movieNames[movieCount]);
+    cout << "\nEnter movie name: ";
+    getline(cin, name);
 
     cout << "Enter movie genre: ";
-    getline(cin, movieGenres[movieCount]);
+    getline(cin, genre);
 
-    cout << "Enter movie duration: ";
-    cin >> movieDurations[movieCount];
-    cin.ignore(1000, '\n');
+    int duration = readNumber("Enter duration in minutes: ");
 
-    if (movieNames[movieCount] == "" ||
-        movieGenres[movieCount] == "" ||
-        movieDurations[movieCount] <= 0)
+    if (name.empty() || genre.empty() || duration <= 0)
     {
-        cout << "Invalid information! Movie not added.\n";
+        cout << "Invalid information. Movie not added." << endl;
         return;
     }
+
+    movieNames[movieCount] = name;
+    movieGenres[movieCount] = genre;
+    movieDurations[movieCount] = duration;
 
     movieShowtimes[movieCount][0] = "10:00 AM";
     movieShowtimes[movieCount][1] = "02:00 PM";
     movieShowtimes[movieCount][2] = "06:00 PM";
 
+    showtimeCount[movieCount] = 3;
+
     movieCount++;
 
     saveMovies();
 
-    cout << "Movie added successfully!\n";
+    cout << "Movie added successfully!" << endl;
 }
 
-
-// FEATURE 5: Update Movie Information
+// Feature 5: Update movie information
 void updateMovie()
 {
-    if (movieCount == 0)
-    {
-        cout << "No movies available!\n";
-        return;
-    }
-
-    cout << "\n===== UPDATE MOVIE =====\n";
     displayAvailableMovies();
 
-    int number;
+    int choice = readNumber("\nEnter movie number to update: ");
 
-    cout << "Enter movie number to update: ";
-    cin >> number;
-    cin.ignore(1000, '\n');
-
-    if (number < 1 || number > movieCount)
+    if (choice < 1 || choice > movieCount)
     {
-        cout << "Invalid movie number!\n";
+        cout << "Invalid movie number." << endl;
         return;
     }
 
-    int index = number - 1;
+    int index = choice - 1;
+
+    string newName;
+    string newGenre;
 
     cout << "Enter new movie name: ";
-    getline(cin, movieNames[index]);
+    getline(cin, newName);
 
     cout << "Enter new genre: ";
-    getline(cin, movieGenres[index]);
+    getline(cin, newGenre);
 
-    cout << "Enter new duration: ";
-    cin >> movieDurations[index];
-    cin.ignore(1000, '\n');
+    int newDuration =
+        readNumber("Enter new duration in minutes: ");
 
-    if (movieNames[index] == "" ||
-        movieGenres[index] == "" ||
-        movieDurations[index] <= 0)
+    if (newName.empty() || newGenre.empty() || newDuration <= 0)
     {
-        cout << "Invalid information!\n";
+        cout << "Invalid information. Update cancelled." << endl;
         return;
     }
+
+    movieNames[index] = newName;
+    movieGenres[index] = newGenre;
+    movieDurations[index] = newDuration;
 
     saveMovies();
 
-    cout << "Movie updated successfully!\n";
+    cout << "Movie updated successfully!" << endl;
 }
 
-
-// FEATURE 6: Remove Movie
+// Feature 6: Remove a movie
 void removeMovie()
 {
-    if (movieCount == 0)
-    {
-        cout << "No movies available!\n";
-        return;
-    }
-
-    cout << "\n===== REMOVE MOVIE =====\n";
     displayAvailableMovies();
 
-    int number;
+    int choice = readNumber("\nEnter movie number to remove: ");
 
-    cout << "Enter movie number to remove: ";
-    cin >> number;
-    cin.ignore(1000, '\n');
-
-    if (number < 1 || number > movieCount)
+    if (choice < 1 || choice > movieCount)
     {
-        cout << "Invalid movie number!\n";
+        cout << "Invalid movie number." << endl;
         return;
     }
 
-    int index = number - 1;
+    int index = choice - 1;
 
     for (int i = index; i < movieCount - 1; i++)
     {
@@ -191,7 +219,9 @@ void removeMovie()
         movieGenres[i] = movieGenres[i + 1];
         movieDurations[i] = movieDurations[i + 1];
 
-        for (int j = 0; j < 3; j++)
+        showtimeCount[i] = showtimeCount[i + 1];
+
+        for (int j = 0; j < showtimeCount[i]; j++)
         {
             movieShowtimes[i][j] = movieShowtimes[i + 1][j];
         }
@@ -201,112 +231,167 @@ void removeMovie()
 
     saveMovies();
 
-    cout << "Movie removed successfully!\n";
+    cout << "Movie removed successfully!" << endl;
 }
 
-
-// FEATURE 7: Select a Movie
+// Feature 7: Select a movie
 int selectMovie()
 {
-    if (movieCount == 0)
-    {
-        cout << "No movies available!\n";
-        return -1;
-    }
-
-    cout << "\n===== SELECT A MOVIE =====\n";
     displayAvailableMovies();
 
-    int number;
+    int choice = readNumber("\nEnter movie number to select: ");
 
-    cout << "Enter movie number: ";
-    cin >> number;
-    cin.ignore(1000, '\n');
-
-    if (number < 1 || number > movieCount)
+    if (choice < 1 || choice > movieCount)
     {
-        cout << "Invalid selection!\n";
+        cout << "Invalid movie selection." << endl;
         return -1;
     }
 
-    int index = number - 1;
+    cout << "Selected Movie: " << movieNames[choice - 1] << endl;
 
-    cout << "\nSelected Movie: " << movieNames[index] << endl;
-
-    return index;
+    return choice - 1;
 }
 
-
-// FEATURE 8: Display Movie Showtimes
+// Feature 8: Display showtimes of selected movie
 void displayMovieShowtimes(int movieIndex)
 {
     if (movieIndex < 0 || movieIndex >= movieCount)
     {
-        cout << "Invalid movie selection!\n";
+        cout << "Please select a movie first using Choice 7." << endl;
         return;
     }
 
-    cout << "\n===== AVAILABLE SHOWTIMES =====\n";
+    cout << "\nShowtimes for "
+         << movieNames[movieIndex] << ":\n";
 
-    cout << "Movie: " << movieNames[movieIndex] << endl;
-
-    for (int i = 0; i < 3; i++)
+    for (int i = 0; i < showtimeCount[movieIndex]; i++)
     {
         cout << i + 1 << ". "
              << movieShowtimes[movieIndex][i] << endl;
     }
 }
 
-
-// FEATURE 9: Select a Showtime
+// Feature 9: Select a showtime
 int selectShowtime(int movieIndex)
 {
     if (movieIndex < 0 || movieIndex >= movieCount)
     {
-        cout << "Invalid movie selection!\n";
+        cout << "Please select a movie first using Choice 7." << endl;
         return -1;
     }
 
-    int choice;
+    displayMovieShowtimes(movieIndex);
 
-    cout << "\nEnter showtime number: ";
-    cin >> choice;
-    cin.ignore(1000, '\n');
+    int choice = readNumber("\nEnter showtime number: ");
 
-    if (choice < 1 || choice > 3)
+    if (choice < 1 || choice > showtimeCount[movieIndex])
     {
-        cout << "Invalid showtime selection!\n";
+        cout << "Invalid showtime selection." << endl;
         return -1;
     }
 
-    int index = choice - 1;
+    cout << "Selected Showtime: "
+         << movieShowtimes[movieIndex][choice - 1] << endl;
 
-    cout << "\n===== YOUR SELECTION =====\n";
-    cout << "Movie: " << movieNames[movieIndex] << endl;
-    cout << "Showtime: " << movieShowtimes[movieIndex][index] << endl;
-
-    return index;
+    return choice - 1;
 }
 
+// Feature 10: Add a showtime
+void addShowtime()
+{
+    int movieIndex = selectMovie();
 
-// Save Movies in File
+    if (movieIndex == -1)
+    {
+        return;
+    }
+
+    if (showtimeCount[movieIndex] >= MAX_SHOWTIMES)
+    {
+        cout << "Maximum showtimes reached." << endl;
+        return;
+    }
+
+    string newTime;
+
+    cout << "Enter new showtime: ";
+    getline(cin, newTime);
+
+    if (newTime.empty())
+    {
+        cout << "Invalid showtime." << endl;
+        return;
+    }
+
+    movieShowtimes[movieIndex][showtimeCount[movieIndex]] = newTime;
+
+    showtimeCount[movieIndex]++;
+
+    saveMovies();
+
+    cout << "Showtime added successfully!" << endl;
+}
+
+// Feature 10: Update a showtime
+void updateShowtime()
+{
+    int movieIndex = selectMovie();
+
+    if (movieIndex == -1)
+    {
+        return;
+    }
+
+    displayMovieShowtimes(movieIndex);
+
+    int choice = readNumber("\nEnter showtime number to update: ");
+
+    if (choice < 1 || choice > showtimeCount[movieIndex])
+    {
+        cout << "Invalid showtime number." << endl;
+        return;
+    }
+
+    string newTime;
+
+    cout << "Enter new showtime: ";
+    getline(cin, newTime);
+
+    if (newTime.empty())
+    {
+        cout << "Invalid showtime." << endl;
+        return;
+    }
+
+    movieShowtimes[movieIndex][choice - 1] = newTime;
+
+    saveMovies();
+
+    cout << "Showtime updated successfully!" << endl;
+}
+
+// Save movie information in a file
 void saveMovies()
 {
     ofstream file("movies.txt");
 
     if (!file)
     {
-        cout << "Error saving file!\n";
+        cout << "File could not be opened." << endl;
         return;
     }
+
+    file << "CINEVAULT_V2" << endl;
+    file << movieCount << endl;
 
     for (int i = 0; i < movieCount; i++)
     {
         file << movieNames[i] << endl;
         file << movieGenres[i] << endl;
         file << movieDurations[i] << endl;
+        file << showtimeCount[i] << endl;
 
-        for (int j = 0; j < 3; j++)
+        for (int j = 0; j < showtimeCount[i]; j++)
         {
             file << movieShowtimes[i][j] << endl;
         }
@@ -315,126 +400,185 @@ void saveMovies()
     file.close();
 }
 
-
-// Load Movies from File
+// Load movie information from a file
 void loadMovies()
 {
     ifstream file("movies.txt");
 
     if (file)
     {
-        while (movieCount < MAX_MOVIES)
+        string fileVersion;
+        getline(file, fileVersion);
+
+        if (fileVersion == "CINEVAULT_V2")
         {
-            string name, genre;
-            int duration;
+            int savedCount;
 
-            if (!getline(file, name))
-                break;
-
-            if (!getline(file, genre))
-                break;
-
-            if (!(file >> duration))
-                break;
-
-            file.ignore(1000, '\n');
-
-            string times[3];
-            bool correct = true;
-
-            for (int j = 0; j < 3; j++)
+            if (file >> savedCount &&
+                savedCount >= 0 &&
+                savedCount <= MAX_MOVIES)
             {
-                if (!getline(file, times[j]))
+                file.ignore(1000, '\n');
+
+                bool validData = true;
+                movieCount = savedCount;
+
+                for (int i = 0; i < movieCount; i++)
                 {
-                    correct = false;
-                    break;
+                    getline(file, movieNames[i]);
+                    getline(file, movieGenres[i]);
+
+                    if (!(file >> movieDurations[i]))
+                    {
+                        validData = false;
+                        break;
+                    }
+
+                    if (!(file >> showtimeCount[i]))
+                    {
+                        validData = false;
+                        break;
+                    }
+
+                    file.ignore(1000, '\n');
+
+                    if (movieDurations[i] <= 0 ||
+                        showtimeCount[i] < 0 ||
+                        showtimeCount[i] > MAX_SHOWTIMES)
+                    {
+                        validData = false;
+                        break;
+                    }
+
+                    for (int j = 0; j < showtimeCount[i]; j++)
+                    {
+                        getline(file, movieShowtimes[i][j]);
+
+                        if (!file)
+                        {
+                            validData = false;
+                            break;
+                        }
+                    }
+
+                    if (!validData)
+                    {
+                        break;
+                    }
+                }
+
+                if (validData)
+                {
+                    file.close();
+                    return;
                 }
             }
-
-            if (!correct)
-                break;
-
-            movieNames[movieCount] = name;
-            movieGenres[movieCount] = genre;
-            movieDurations[movieCount] = duration;
-
-            for (int j = 0; j < 3; j++)
-            {
-                movieShowtimes[movieCount][j] = times[j];
-            }
-
-            movieCount++;
         }
 
         file.close();
     }
 
-    if (movieCount > 0)
-        return;
-
-    // Five Default Movies
-
-    movieNames[0] = "Lord Of The Rings";
-    movieGenres[0] = "Fantasy";
-    movieDurations[0] = 178;
-
-    movieNames[1] = "Harry Potter";
-    movieGenres[1] = "Fantasy";
-    movieDurations[1] = 152;
-
-    movieNames[2] = "Avengers";
-    movieGenres[2] = "Action";
-    movieDurations[2] = 143;
-
-    movieNames[3] = "How To Train Your Dragon";
-    movieGenres[3] = "Animation";
-    movieDurations[3] = 98;
-
-    movieNames[4] = "World War Z";
-    movieGenres[4] = "Horror";
-    movieDurations[4] = 116;
-
-    for (int i = 0; i < 5; i++)
-    {
-        movieShowtimes[i][0] = "10:00 AM";
-        movieShowtimes[i][1] = "02:00 PM";
-        movieShowtimes[i][2] = "06:00 PM";
-    }
-
-    movieCount = 5;
-
-    saveMovies();
+    // Reset old or invalid file data to five default movies
+    setDefaultMovies();
 }
 
-
-// MAIN FUNCTION FOR TESTING
+// Main function for testing
 int main()
 {
     loadMovies();
 
-    displayAvailableMovies();
+    int choice = -1;
+    int selectedMovie = -1;
 
-    displayMovieDetails();
-
-    addMovie();
-
-    displayAvailableMovies();
-
-    updateMovie();
-
-    displayMovieDetails();
-
-    removeMovie();
-
-    displayAvailableMovies();
-
-    int selectedMovie = selectMovie();
-
-    if (selectedMovie != -1)
+    while (choice != 0)
     {
-        displayMovieShowtimes(selectedMovie);
+        cout << "\n========== CINEVAULT ==========\n";
 
-        selectShowtime(selectedMovie);
+        cout << "1. Display Available Movies\n";
+        cout << "2. Display Movie Names\n";
+        cout << "3. Display Movie Details\n";
+        cout << "4. Add New Movie\n";
+        cout << "5. Update Movie Information\n";
+        cout << "6. Remove Movie\n";
+        cout << "7. Select a Movie\n";
+        cout << "8. Display Movie Showtimes\n";
+        cout << "9. Select a Showtime\n";
+        cout << "10. Admin: Manage Showtimes\n";
+        cout << "0. Exit\n";
+
+        choice = readNumber("\nEnter your choice: ");
+
+        switch (choice)
+        {
+            case 1:
+                displayAvailableMovies();
+                break;
+
+            case 2:
+                cout << "\n===== MOVIE NAMES =====\n";
+                displayMovieNames(movieNames, movieCount);
+                break;
+
+            case 3:
+                displayMovieDetails();
+                break;
+
+            case 4:
+                addMovie();
+                break;
+
+            case 5:
+                updateMovie();
+                break;
+
+            case 6:
+                removeMovie();
+                selectedMovie = -1;
+                break;
+
+            case 7:
+                selectedMovie = selectMovie();
+                break;
+
+            case 8:
+                displayMovieShowtimes(selectedMovie);
+                break;
+
+            case 9:
+                selectShowtime(selectedMovie);
+                break;
+
+            case 10:
+            {
+                cout << "\n1. Add Showtime\n";
+                cout << "2. Update Showtime\n";
+
+                int adminChoice =
+                    readNumber("Enter your choice: ");
+
+                if (adminChoice == 1)
+                {
+                    addShowtime();
+                }
+                else if (adminChoice == 2)
+                {
+                    updateShowtime();
+                }
+                else
+                {
+                    cout << "Invalid choice." << endl;
+                }
+
+                break;
+            }
+
+            case 0:
+                cout << "\nThank you for using CineVault!" << endl;
+                break;
+
+            default:
+                cout << "\nInvalid choice. Please try again." << endl;
+        }
     }
 
     return 0;
