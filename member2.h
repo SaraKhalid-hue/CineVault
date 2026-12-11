@@ -1,6 +1,7 @@
 #include <string>
 using namespace std;
 
+
 void displayAvailableMovies();
 void displayMovieNames(string movies[], int size);
 void displayMovieDetails();
@@ -18,3 +19,6 @@ void updateShowtime();
 
 void saveMovies();
 void loadMovies();
+
+extern string movieNames[100];
+extern string movieShowtimes[100][5];

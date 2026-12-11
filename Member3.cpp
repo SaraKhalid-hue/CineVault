@@ -14,6 +14,8 @@ int main(){
     int count = 0;         //counting booked seats
     int ticketPrice = 1000;
     int TotalPrice = 0;
+    int movieIndex = selectMovie();
+    int timeIndex = selectShowtime( movieIndex);
 
 
     cout<<"\n====== Cinema Ticket Booking System ======\n\n";
@@ -90,11 +92,26 @@ else{
     cout<<"Total Seats Booked : "<<count<<endl;
     cout<<"Total Price : "<<TotalPrice <<endl<<endl;
 
-  for(int s=0;s<SuccessfullyBooked;s++){
-                 cout<<"Seat no. : "<<BookedSeats[s]<<endl<<endl;
-                     }
+
+
+
+    cout<<"\n========= BOOKING SUCCESSFUL ===========\n\n";
+
+    cout<<"\n============ DETAILS ============\n\n ";
     
-   
+    cout<<" Movie Name : "<<movieNames[movieIndex]<<endl;
+    cout<<" Timing : "<<movieShowtimes[movieIndex][timeIndex]<<endl;
+    cout<<" Total Seats Booked : "<<count<<endl;
+    
+  for(int s=0;s<SuccessfullyBooked;s++){
+                 cout<<"Seat Numbers : "<<BookedSeats[s]<<",  ";
+                     }
+
+    cout<<" Total Price : "<<TotalPrice<<endl<<endl;
+
+
+
+
 
     for(int x=0;x<row;x++){
         for(int y=0;y<col;y++){ 
