@@ -74,6 +74,8 @@ else{
 
                   BookedSeats[SuccessfullyBooked] = seatnum;
                   SuccessfullyBooked ++ ;
+
+           
                  } 
             }
     
@@ -87,6 +89,11 @@ else{
     }  
     cout<<"Total Seats Booked : "<<count<<endl;
     cout<<"Total Price : "<<TotalPrice <<endl<<endl;
+
+  for(int s=0;s<SuccessfullyBooked;s++){
+                 cout<<"Seat no. : "<<BookedSeats[s]<<endl<<endl;
+                     }
+    
    
 
     for(int x=0;x<row;x++){

@@ -1,0 +1,36 @@
+Lord Of The Rings
+Fantasy
+178
+10:00 AM
+02:00 PM
+06:00 PM
+Harry Potter
+Fantasy
+152
+10:00 AM
+02:00 PM
+06:00 PM
+Avengers
+Action
+143
+10:00 AM
+02:00 PM
+06:00 PM
+How To Train Your Dragon
+Animation
+98
+10:00 AM
+02:00 PM
+06:00 PM
+World War Z
+Horror
+116
+10:00 AM
+02:00 PM
+06:00 PM
+Harry Potter
+fantasy
+152
+10:00 AM
+02:00 PM
+06:00 PM
