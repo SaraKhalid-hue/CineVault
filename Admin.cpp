@@ -158,7 +158,7 @@ int main()
                 break;
 
             case 4:
-                cout << "Thank you for using Sign World!" << endl;
+                cout << "Thank you for using CINEVAULT!" << endl;
                 break;
 
             default:
