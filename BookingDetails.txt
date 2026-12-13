@@ -2,3 +2,7 @@ Movie Name :
 Movie Timing : 
 Number Of Seats Booked : 2
 Seat Numbers : 23,  Seat Numbers : 45,  Total Price : 2000
+Movie Name : 
+Movie Timing : 
+Number Of Seats Booked : 2
+Seat Numbers : 12,  Seat Numbers : 23,  Total Price : 2000

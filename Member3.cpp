@@ -3,10 +3,36 @@
 #include "member2.h"
 #include "Admin.h"
 #include <fstream>
+#include <string>
 
 using namespace std;
 
-int main(){                          
+void displayBookingRecords(){
+
+    // =========== Opening Saved Record ===========
+
+   ifstream savedRecord("BookingDetails.txt");
+   string details;
+
+   if(savedRecord.is_open()){
+   
+    while(getline(savedRecord,details)){
+        
+        cout<<details<<endl;
+    }
+
+   }
+    else{
+        cout<<"Unable To Open Booking Records! ";
+    }
+
+    savedRecord.close();
+}
+
+int main(){             
+    
+   // displayBookingRecords();
+
     int seatnum;     //Seat number
     int Seats;       // number of seats to book
     int const row = 5;      //No. of Rows 
@@ -105,7 +131,7 @@ else{
     cout<<" Total Seats Booked : "<<count<<endl;
     
   for(int s=0;s<SuccessfullyBooked;s++){
-                 cout<<"Seat Numbers : "<<BookedSeats[s]<<",  ";
+                 cout<<"Seat Numbers : "<<BookedSeats[s]<<",  "<<endl;
                      }
 
     cout<<" Total Price : "<<TotalPrice<<endl<<endl;
@@ -132,18 +158,6 @@ else{
    // ============= Records Saved ================
 
 
-   // =========== Opening Saved Record ===========
-
-   ifstream savedRecord("BookingDetails.txt");
-   string details;
-   
-    while(getline(savedRecord,details)){
-        
-        cout<<details<<endl;
-    }
-
-    savedRecord.close();
-
 
     for(int x=0;x<row;x++){
         for(int y=0;y<col;y++){ 
@@ -158,3 +172,4 @@ else{
         }  cout<<endl;
     }return 0;
 }
+
