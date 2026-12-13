@@ -1,6 +1,7 @@
 #include <iostream>
 #include <iomanip>
 #include "member2.h"
+#include "Member3.h"
 #include "Admin.h"
 #include <fstream>
 #include <string>
@@ -21,15 +22,18 @@ void displayBookingRecords(){
         cout<<details<<endl;
     }
 
-   }
-    else{
+       savedRecord.close();
+
+   }   else{
+
         cout<<"Unable To Open Booking Records! ";
     }
 
-    savedRecord.close();
 }
 
-int main(){             
+int main(){       
+    
+    loadMovies();
     
    // displayBookingRecords();
 
@@ -38,11 +42,21 @@ int main(){
     int const row = 5;      //No. of Rows 
     int const col = 10;     //No. of Columns
     int totalSeats[row][col]={}  ;     // 0 = Available    // 1 = Booked
-    int count = 0;         //counting booked seats
     int ticketPrice = 1000;
     int TotalPrice = 0;
+
     int movieIndex = selectMovie();
+    if(movieIndex < 0 || movieIndex >=100){
+        cout<<"Invalid Movie Selection!" <<endl;
+        return 0;
+    }
+
     int timeIndex = selectShowtime( movieIndex);
+    if(timeIndex < 0 || timeIndex >= 5){
+        cout<<"Invalid ShowTime Selection!" <<endl;
+        return 0;
+    }
+
 
 
     cout<<"\n====== Cinema Ticket Booking System ======\n\n";
@@ -65,10 +79,16 @@ int main(){
 
 
     cout<<"How many seats you want to book?   ";
-    cin>>Seats;
+    
+    if(!(cin>>Seats)){
+        cout<<"Invalid Input!"<<endl;
+        return 0;
+    }
     cout<<endl;
+
+
     int SeatsToBeBooked = Seats;
-     int BookedSeats[SeatsToBeBooked];
+     int BookedSeats[50];
      int SuccessfullyBooked = 0;
 
 if(SeatsToBeBooked < 1 || SeatsToBeBooked > 50){
@@ -79,7 +99,12 @@ else{
     
     for(int x=0;x<SeatsToBeBooked;x++){
          cout<<"Select the seat no.   ";          
-         cin>>seatnum;
+         
+         if(!(cin>>seatnum)){
+            cout<<"Invalid Seat Input! "<<endl;
+            return 0;
+         }
+
 
        
         if(seatnum<1 || seatnum>50){ 
@@ -109,14 +134,14 @@ else{
             }
     
     }   
-    for(int x=0;x<row;x++){
-        for(int y=0;y<col;y++){
-            if( totalSeats[x][y]==1){
-                count = count + 1;
-            }
-        }
-    }  
-    cout<<"Total Seats Booked : "<<count<<endl;
+
+    if(SuccessfullyBooked ==0){
+        cout<<"No Seats Were Successfully Booked! "<<endl;
+        return 0;
+    }
+
+
+    cout<<"Total Seats Booked : "<< SuccessfullyBooked <<endl;
     cout<<"Total Price : "<<TotalPrice <<endl<<endl;
 
 
@@ -128,10 +153,10 @@ else{
     
     cout<<" Movie Name : "<<movieNames[movieIndex]<<endl;
     cout<<" Timing : "<<movieShowtimes[movieIndex][timeIndex]<<endl;
-    cout<<" Total Seats Booked : "<<count<<endl;
+    cout<<" Total Seats Booked : "<<SuccessfullyBooked<<endl;
     
   for(int s=0;s<SuccessfullyBooked;s++){
-                 cout<<"Seat Numbers : "<<BookedSeats[s]<<",  "<<endl;
+                 cout<<"Seat Numbers : "<<BookedSeats[s]<<endl;
                      }
 
     cout<<" Total Price : "<<TotalPrice<<endl<<endl;
@@ -142,17 +167,28 @@ else{
     //"========= Saving Booking Records =========="
      
     ofstream Record("BookingDetails.txt", ios::app);
+
+    if(Record.is_open()){
+      
+    
     Record<<"Movie Name : " << movieNames[movieIndex] <<endl;
     Record<<"Movie Timing : "<< movieShowtimes[movieIndex][timeIndex] <<endl;
-    Record<<"Number Of Seats Booked : "<< count <<endl;
+    Record<<"Number Of Seats Booked : "<< SuccessfullyBooked <<endl;
 
      for(int s=0;s<SuccessfullyBooked;s++){
-                 Record<<"Seat Numbers : "<<BookedSeats[s]<<",  ";
+                 Record<<"Seat Numbers : "<<BookedSeats[s]<<endl;
                      }
 
     Record<<"Total Price : " << TotalPrice <<endl;
+    Record<<"========================================" <<endl <<endl;
 
     Record.close();
+
+    }
+
+    else{
+        cout<<"Unable To Save Booking Record! "<<endl;
+    }
 
 
    // ============= Records Saved ================
