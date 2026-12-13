@@ -2,6 +2,7 @@
 #include <iomanip>
 #include "member2.h"
 #include "Admin.h"
+#include <fstream>
 
 using namespace std;
 
@@ -111,6 +112,37 @@ else{
 
 
 
+
+    //"========= Saving Booking Records =========="
+     
+    ofstream Record("BookingDetails.txt", ios::app);
+    Record<<"Movie Name : " << movieNames[movieIndex] <<endl;
+    Record<<"Movie Timing : "<< movieShowtimes[movieIndex][timeIndex] <<endl;
+    Record<<"Number Of Seats Booked : "<< count <<endl;
+
+     for(int s=0;s<SuccessfullyBooked;s++){
+                 Record<<"Seat Numbers : "<<BookedSeats[s]<<",  ";
+                     }
+
+    Record<<"Total Price : " << TotalPrice <<endl;
+
+    Record.close();
+
+
+   // ============= Records Saved ================
+
+
+   // =========== Opening Saved Record ===========
+
+   ifstream savedRecord("BookingDetails.txt");
+   string details;
+   
+    while(getline(savedRecord,details)){
+        
+        cout<<details<<endl;
+    }
+
+    savedRecord.close();
 
 
     for(int x=0;x<row;x++){
