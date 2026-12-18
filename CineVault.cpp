@@ -885,7 +885,7 @@ else{
 
     cout<<"\n========= BOOKING SUCCESSFUL ===========\n\n";
 
-    cout<<"\n============ DETAILS ============\n\n ";
+    cout<<"\n============ DETAILS ============\n\n ";          //displaying booking records
     
     cout<<" Movie Name : "<<movieNames[movieIndex]<<endl;
     cout<<" Timing : "<<movieShowtimes[movieIndex][timeIndex]<<endl;
@@ -930,7 +930,7 @@ else{
    // ============= Records Saved ================
 
 
-
+                                         //maintaining sequence
     for(int x=0;x<row;x++){
         for(int y=0;y<col;y++){ 
 

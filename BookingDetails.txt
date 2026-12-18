@@ -15,3 +15,11 @@ Seat Numbers : 34
 Total Price : 2000
 ========================================
 
+Movie Name : Avengers
+Movie Timing : 02:00 PM
+Number Of Seats Booked : 2
+Seat Numbers : 12
+Seat Numbers : 34
+Total Price : 2000
+========================================
+
