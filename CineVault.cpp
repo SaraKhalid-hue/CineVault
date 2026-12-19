@@ -1,7 +1,6 @@
 #include <iostream>
 #include "Admin.h"
 #include <fstream>
-#include <sstream>
 #include <iomanip>
 #include "member2.h"
 #include "Member3.h"
@@ -145,20 +144,16 @@ int movieCount = 0;
 // Read a number from the user
 int readNumber(string message)
 {
-    string input;
     int number;
-
-    cout << message;
-    getline(cin, input);
-
-    stringstream ss(input);
-
-    if (ss >> number)
-    {
-        return number;
-    }
-
-    return -1;
+   cout<<message;
+   if(cin>>number)
+   {
+    cin.ignore(1000,'\n');
+    return number;
+   }
+   cin.clear();
+   cin.ignore(1000,'\n');
+   return -1;
 }
 
 // Load five default movies
@@ -197,7 +192,7 @@ void setDefaultMovies()
 }
 
 // Feature 2: Display movie names
-void displayMovieNames(string movies[], int size)
+void displayMovieNames(string* movies, int size)
 {
     for (int i = 0; i < size; i++)
     {
@@ -228,9 +223,10 @@ void displayMovieDetails()
     }
 
     int index = choice - 1;
+    string* selectedName=&movieNames[index];
 
     cout << "\n===== MOVIE DETAILS =====\n";
-    cout << "Movie Name: " << movieNames[index] << endl;
+    cout << "Movie Name: " << *selectedName << endl;
     cout << "Genre: " << movieGenres[index] << endl;
     cout << "Duration: " << movieDurations[index]
          << " minutes" << endl;

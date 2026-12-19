@@ -3,7 +3,7 @@ using namespace std;
 
 
 void displayAvailableMovies();
-void displayMovieNames(string movies[], int size);
+void displayMovieNames(string* movies, int size);
 void displayMovieDetails();
 
 void addMovie();
