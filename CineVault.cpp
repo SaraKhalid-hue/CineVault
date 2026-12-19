@@ -850,17 +850,18 @@ else{
         else{
                  int rowIndex = (seatnum-1) / col ; 
                  int columnIndex = (seatnum-1) % col ;
+                 int* selectedSeat = &totalSeats[rowIndex][columnIndex];
 
-            if(totalSeats[rowIndex][columnIndex]==1){
-                cout<<"Already Booked"<<endl<<endl;
+            if(*selectedSeat ==1){
+                cout<<"Already Booked!"<<endl<<endl;
                  }  
     
-            else if(totalSeats[rowIndex][columnIndex]==0){
-                cout<<"Successfully Booked "<<endl;
+            else if(*selectedSeat ==0){
+                cout<<"Successfully Booked! "<<endl;
                 TotalPrice = TotalPrice + ticketPrice;
                   cout<<"Total Price : "<< TotalPrice<<endl<<endl;
                   
-                  totalSeats[rowIndex][columnIndex]= 1;
+                  *selectedSeat = 1;
 
                   BookedSeats[SuccessfullyBooked] = seatnum;
                   SuccessfullyBooked ++ ;
@@ -877,8 +878,8 @@ else{
     }
 
 
-    cout<<"Total Seats Booked : "<< SuccessfullyBooked <<endl;
-    cout<<"Total Price : "<<TotalPrice <<endl<<endl;
+    cout<<"Total Seats Booked = "<< SuccessfullyBooked <<endl;
+    cout<<"Total Price = "<<TotalPrice <<endl<<endl;
 
 
 
@@ -887,9 +888,9 @@ else{
 
     cout<<"\n============ DETAILS ============\n\n ";          //displaying booking records
     
-    cout<<" Movie Name : "<<movieNames[movieIndex]<<endl;
-    cout<<" Timing : "<<movieShowtimes[movieIndex][timeIndex]<<endl;
-    cout<<" Total Seats Booked : "<<SuccessfullyBooked<<endl;
+    cout<<"    Movie Name       : "<<movieNames[movieIndex]<<endl;
+    cout<<"     Timing          : "<<movieShowtimes[movieIndex][timeIndex]<<endl;
+    cout<<"Total Seats Booked   : "<<SuccessfullyBooked<<endl;
     
   for(int s=0;s<SuccessfullyBooked;s++){
                  cout<<"Seat Numbers : "<<BookedSeats[s]<<endl;

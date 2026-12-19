@@ -23,3 +23,23 @@ Seat Numbers : 34
 Total Price : 2000
 ========================================
 
+Movie Name : World War Z
+Movie Timing : 02:00 PM
+Number Of Seats Booked : 2
+Seat Numbers : 23
+Seat Numbers : 12
+Total Price : 2000
+========================================
+
+Movie Name : Harry Potter
+Movie Timing : 06:00 PM
+Number Of Seats Booked : 6
+Seat Numbers : 23
+Seat Numbers : 45
+Seat Numbers : 34
+Seat Numbers : 12
+Seat Numbers : 3
+Seat Numbers : 2
+Total Price : 6000
+========================================
+
