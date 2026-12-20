@@ -43,3 +43,63 @@ Seat Numbers : 2
 Total Price : 6000
 ========================================
 
+Movie Name : How To Train Your Dragon
+Movie Timing : 02:00 PM
+Number Of Seats Booked : 2
+Seat Numbers : 12
+Seat Numbers : 34
+Total Price : 2000
+========================================
+
+Movie Name : World War Z
+Movie Timing : 06:00 PM
+Number Of Seats Booked : 7
+Seat Numbers : 34
+Seat Numbers : 45
+Seat Numbers : 12
+Seat Numbers : 5
+Seat Numbers : 6
+Seat Numbers : 7
+Seat Numbers : 8
+Total Price : 7000
+========================================
+
+Movie Name : Harry Potter
+Movie Timing : 06:00 PM
+Number Of Seats Booked : 1
+Seat Numbers : 23
+Total Price : 1000
+========================================
+
+Movie Name : How To Train Your Dragon
+Movie Timing : 06:00 PM
+Number Of Seats Booked : 2
+Seat Numbers : 12
+Seat Numbers : 34
+Total Price : 2000
+========================================
+
+Movie Name : World War Z
+Movie Timing : 02:00 PM
+Number Of Seats Booked : 2
+Seat Numbers : 12
+Seat Numbers : 45
+Total Price : 2000
+========================================
+
+Movie Name : Avengers
+Movie Timing : 02:00 PM
+Number Of Seats Booked : 2
+Seat Numbers : 12
+Seat Numbers : 3
+Total Price : 2000
+========================================
+
+Movie Name : Harry Potter
+Movie Timing : 02:00 PM
+Number Of Seats Booked : 2
+Seat Numbers : 1
+Seat Numbers : 2
+Total Price : 2000
+========================================
+

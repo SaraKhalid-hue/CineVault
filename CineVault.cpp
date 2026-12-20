@@ -1,9 +1,9 @@
 #include <iostream>
-#include "Admin.h"
+//#include "Admin.h"
 #include <fstream>
 #include <iomanip>
-#include "member2.h"
-#include "Member3.h"
+//#include "member2.h"
+//#include "Member3.h"
 #include  <string>
 
 using namespace std;
@@ -873,7 +873,7 @@ else{
         return 0;
     }
 
-
+    cout<<"\n ======= Confirmation Message ========\n";
     cout<<"Total Seats Booked = "<< SuccessfullyBooked <<endl;
     cout<<"Total Price = "<<TotalPrice <<endl<<endl;
 
@@ -884,15 +884,15 @@ else{
 
     cout<<"\n============ DETAILS ============\n\n ";          //displaying booking records
     
-    cout<<"    Movie Name       : "<<movieNames[movieIndex]<<endl;
-    cout<<"     Timing          : "<<movieShowtimes[movieIndex][timeIndex]<<endl;
-    cout<<"Total Seats Booked   : "<<SuccessfullyBooked<<endl;
+    cout<< left << setw(20) << "Movie Name" << ": " <<movieNames[movieIndex]<<endl;
+    cout<< left << setw(20) << " Timing" << " : " <<movieShowtimes[movieIndex][timeIndex]<<endl;
+    cout<< left << setw(20) << " Total Seats Booked" <<" : " <<SuccessfullyBooked<<endl;
     
   for(int s=0;s<SuccessfullyBooked;s++){
-                 cout<<"Seat Numbers : "<<BookedSeats[s]<<endl;
+                 cout<< left << setw(20) << " Seat Number" <<" : " <<BookedSeats[s]<<endl;
                      }
 
-    cout<<" Total Price : "<<TotalPrice<<endl<<endl;
+    cout<< left << setw(20) << " Total Price" <<" : " <<TotalPrice<<endl<<endl;
 
 
 
@@ -939,6 +939,8 @@ else{
             }
         } cout<<endl;
         }  cout<<endl;
+
+        cout<<"\n ========= THANK YOU! =========\n";
     
 
     return 0;
