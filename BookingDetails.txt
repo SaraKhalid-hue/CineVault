@@ -103,3 +103,16 @@ Seat Numbers : 2
 Total Price : 2000
 ========================================
 
+Movie Name : Lord Of The Rings
+Movie Timing : 02:00 PM
+Number Of Seats Booked : 1
+Seat Numbers : 12
+Total Price : 1000
+========================================
+
+Movie Name: Harry Potter
+Movie Timing: 02:00 PM
+Number Of Seats Booked: 1
+Seat Numbers: 12 
+Total Price: 1000
+====================================

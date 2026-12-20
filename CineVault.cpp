@@ -1,26 +1,22 @@
 #include <iostream>
-//#include "Admin.h"
 #include <fstream>
+#include <sstream>
 #include <iomanip>
-//#include "member2.h"
-//#include "Member3.h"
-#include  <string>
+#include <string>
 
 using namespace std;
 
 void saveMovies();
 
-// Function Definitions
-
 void registration()
 {
     string name, username, password;
 
-    cout << "\n===== CUSTOMER REGISTRATION =====" << endl;
+    cout << "\n===== CUSTOMER REGISTRATION =====\n";
 
     cout << "Enter your name: ";
-    cin.ignore();
-    getline(cin, name);
+    cin.ignore();                    //avoid garbage value 
+    getline(cin, name);              //to get complete line with spaces
 
     cout << "Enter username: ";
     cin >> username;
@@ -28,36 +24,28 @@ void registration()
     cout << "Enter password: ";
     cin >> password;
 
-    // Saving customer details in file
-
     ofstream customerFile("customers.txt", ios::app);
 
-    if(customerFile.is_open())
+    if (customerFile.is_open())
     {
-        customerFile << name << endl;
-        customerFile << username << endl;
-        customerFile << password << endl;
-
-        customerFile.close();
-
-        cout << "\nRegistration Successful!" << endl;
-        cout << "Your details have been saved." << endl;
+     customerFile << name << endl;
+     customerFile << username << endl;
+     customerFile << password << endl;
+     customerFile.close();
+cout << "\nRegistration Successful!\n";
     }
     else
     {
-        cout << "\nError opening file!" << endl;
+ cout << "\nError opening file!\n";
     }
 }
-
-
-void customerLogin()
-{
-    string username, password;
+bool customerLogin(){
+ string username, password;
     string savedName, savedUsername, savedPassword;
 
     bool found = false;
 
-    cout << "\n===== CUSTOMER LOGIN =====" << endl;
+    cout << "\n===== CUSTOMER LOGIN =====\n";
 
     cout << "Enter username: ";
     cin >> username;
@@ -65,48 +53,47 @@ void customerLogin()
     cout << "Enter password: ";
     cin >> password;
 
-    // Reading customer details from file
+    ifstream customerFile("customers.txt");         //file handling (read from file)
 
-    ifstream customerFile("customers.txt");
-
-    if(customerFile.is_open())
+    if (customerFile.is_open()){
+while (getline(customerFile, savedName) &&
+         getline(customerFile, savedUsername) &&
+        getline(customerFile, savedPassword))
+        {
+ if (username == savedUsername &&
+    password == savedPassword)
     {
-        while(getline(customerFile, savedName) &&
-              getline(customerFile, savedUsername) &&
-              getline(customerFile, savedPassword))
-        {
-            if(username == savedUsername &&
-               password == savedPassword)
-            {
-                found = true;
-                break;
-            }
-        }
+     found = true;
+     break;
+      }
+    }
 
-        customerFile.close();
-
-        if(found)
+        customerFile.close();       //file close
+                                            
+        if (found)
         {
-            cout << "\nLogin Successful!" << endl;
-            cout << "Welcome to Sign World!" << endl;
+         cout << "\nLogin Successful!\n";
+        cout << "Welcome to CineVault!\n";
+            return true;
         }
         else
         {
-            cout << "\nInvalid Username or Password!" << endl;
+            cout << "\nInvalid Username or Password!\n";
+            return false;
         }
     }
     else
     {
-        cout << "\nNo customer records found!" << endl;
+        cout << "\nNo customer records found!\n";
+        return false;
     }
 }
 
+bool adminLogin(){
 
-void adminLogin()
-{
     string adminUsername, adminPassword;
 
-    cout << "\n===== ADMIN LOGIN =====" << endl;
+    cout << "\n===== ADMIN LOGIN =====\n";
 
     cout << "Enter admin username: ";
     cin >> adminUsername;
@@ -114,22 +101,20 @@ void adminLogin()
     cout << "Enter admin password: ";
     cin >> adminPassword;
 
-    // Checking admin details
-
-    if(adminUsername == "admin123" &&
-       adminPassword == "admin786")
+    if (adminUsername == "admin123" &&
+        adminPassword == "admin786")
     {
-        cout << "\nAdmin Login Successful!" << endl;
-        cout << "Welcome Admin!" << endl;
+        cout << "\nAdmin Login Successful!\n";
+        return true;
     }
     else
     {
-        cout << "\nInvalid Admin Details!" << endl;
+        cout << "\nInvalid Admin Details!\n";
+        return false;          //registeration ends
     }
 }
 
-
-const int MAX_MOVIES = 100;
+const int MAX_MOVIES = 100;             //movie management start
 const int MAX_SHOWTIMES = 5;
 
 string movieNames[MAX_MOVIES];
@@ -141,23 +126,22 @@ int showtimeCount[MAX_MOVIES];
 
 int movieCount = 0;
 
-// Read a number from the user
 int readNumber(string message)
 {
+    string input;
     int number;
-   cout<<message;
-   if(cin>>number)
-   {
-    cin.ignore(1000,'\n');
-    return number;
-   }
-   cin.clear();
-   cin.ignore(1000,'\n');
-   return -1;
+    cout << message;
+    getline(cin, input);
+
+    stringstream ss(input);
+    if (ss >> number)
+    {
+        return number;
+    }
+    return -1;
 }
 
-// Load five default movies
-void setDefaultMovies()
+void setDefaultMovies()                //default movies
 {
     movieCount = 5;
 
@@ -191,58 +175,52 @@ void setDefaultMovies()
     saveMovies();
 }
 
-// Feature 2: Display movie names
-void displayMovieNames(string* movies, int size)
-{
-    for (int i = 0; i < size; i++)
-    {
-        cout << i + 1 << ". " << movies[i] << endl;
-    }
-}
-
-// Feature 1: Display available movies
-// This function displays ONLY movie names
-void displayAvailableMovies()
+void displayAvailableMovies()       //function to display available movies
 {
     cout << "\n===== AVAILABLE MOVIES =====\n";
 
-    displayMovieNames(movieNames, movieCount);
+    for (int i=0; i<movieCount; i++)
+    {
+        cout <<i+1<<". "<< movieNames[i] << endl;
+    }
 }
 
-// Feature 3: Display movie details
-void displayMovieDetails()
+void displayMovieNames(string movies[], int size)     //function to display movie name
 {
+    for (int i=0; i<size; i++)
+    {
+        cout << i+1<< ". " << movies[i] << endl;
+    }
+}
+
+void displayMovieDetails()
+{                                        //function to display available movies
     displayAvailableMovies();
 
     int choice = readNumber("\nEnter movie number: ");
 
     if (choice < 1 || choice > movieCount)
     {
-        cout << "Invalid movie number." << endl;
+        cout << "Invalid movie number.\n";
         return;
     }
 
     int index = choice - 1;
-    string* selectedName=&movieNames[index];
 
     cout << "\n===== MOVIE DETAILS =====\n";
-    cout << "Movie Name: " << *selectedName << endl;
+    cout << "Movie Name: " << movieNames[index] << endl;
     cout << "Genre: " << movieGenres[index] << endl;
-    cout << "Duration: " << movieDurations[index]
-         << " minutes" << endl;
+    cout << "Duration: " << movieDurations[index]<< " minutes" << endl;
 }
 
-// Feature 4: Add a new movie
-void addMovie()
+void addMovie()             //function to add movie
 {
     if (movieCount >= MAX_MOVIES)
     {
-        cout << "Movie list is full." << endl;
+        cout << "Movie list is full.\n";
         return;
     }
-
-    string name;
-    string genre;
+    string name, genre;
 
     cout << "\nEnter movie name: ";
     getline(cin, name);
@@ -254,7 +232,7 @@ void addMovie()
 
     if (name.empty() || genre.empty() || duration <= 0)
     {
-        cout << "Invalid information. Movie not added." << endl;
+        cout << "Information is Invalid! Movie is not added.\n";
         return;
     }
 
@@ -272,26 +250,24 @@ void addMovie()
 
     saveMovies();
 
-    cout << "Movie added successfully!" << endl;
+    cout << "Movie added successfully!\n";
 }
 
-// Feature 5: Update movie information
 void updateMovie()
 {
-    displayAvailableMovies();
+    displayAvailableMovies();        //update movie by admin
 
     int choice = readNumber("\nEnter movie number to update: ");
 
     if (choice < 1 || choice > movieCount)
     {
-        cout << "Invalid movie number." << endl;
+        cout << "Invalid movie number.\n";
         return;
     }
 
     int index = choice - 1;
 
-    string newName;
-    string newGenre;
+    string newName, newGenre;
 
     cout << "Enter new movie name: ";
     getline(cin, newName);
@@ -304,7 +280,7 @@ void updateMovie()
 
     if (newName.empty() || newGenre.empty() || newDuration <= 0)
     {
-        cout << "Invalid information. Update cancelled." << endl;
+        cout << "Invalid information. Update cancelled.\n";
         return;
     }
 
@@ -314,24 +290,21 @@ void updateMovie()
 
     saveMovies();
 
-    cout << "Movie updated successfully!" << endl;
+    cout << "Movie updated successfully!\n";
 }
 
-// Feature 6: Remove a movie
 void removeMovie()
-{
+{                                  //removal of movies by admin
     displayAvailableMovies();
 
     int choice = readNumber("\nEnter movie number to remove: ");
 
     if (choice < 1 || choice > movieCount)
     {
-        cout << "Invalid movie number." << endl;
+        cout << "Invalid movie number.\n";
         return;
     }
-
     int index = choice - 1;
-
     for (int i = index; i < movieCount - 1; i++)
     {
         movieNames[i] = movieNames[i + 1];
@@ -345,16 +318,13 @@ void removeMovie()
             movieShowtimes[i][j] = movieShowtimes[i + 1][j];
         }
     }
-
     movieCount--;
-
     saveMovies();
 
-    cout << "Movie removed successfully!" << endl;
+    cout << "Movie removed successfully!\n";
 }
 
-// Feature 7: Select a movie
-int selectMovie()
+int selectMovie()              //movie selection
 {
     displayAvailableMovies();
 
@@ -362,72 +332,60 @@ int selectMovie()
 
     if (choice < 1 || choice > movieCount)
     {
-        cout << "Invalid movie selection." << endl;
+        cout << "Invalid movie selection! " <<endl;
         return -1;
     }
 
     cout << "Selected Movie: " << movieNames[choice - 1] << endl;
-
     return choice - 1;
 }
 
-// Feature 8: Display showtimes of selected movie
-void displayMovieShowtimes(int movieIndex)
+void displayMovieShowtimes(int movieIndex)     //function to display movie timing
 {
     if (movieIndex < 0 || movieIndex >= movieCount)
     {
-        cout << "Please select a movie first using Choice 7." << endl;
+        cout << "Please select a movie first.\n";
         return;
     }
 
-    cout << "\nShowtimes for "
-         << movieNames[movieIndex] << ":\n";
+    cout << "\nShowtimes for "<< movieNames[movieIndex] << ":\n";
 
     for (int i = 0; i < showtimeCount[movieIndex]; i++)
     {
-        cout << i + 1 << ". "
-             << movieShowtimes[movieIndex][i] << endl;
+        cout<<i+1 << ". " << movieShowtimes[movieIndex][i] << endl;
     }
 }
 
-// Feature 9: Select a showtime
-int selectShowtime(int movieIndex)
+int selectShowtime(int movieIndex)         //time selection
 {
     if (movieIndex < 0 || movieIndex >= movieCount)
     {
-        cout << "Please select a movie first using Choice 7." << endl;
+        cout << "Please select a movie first."<<endl;
         return -1;
     }
 
     displayMovieShowtimes(movieIndex);
 
     int choice = readNumber("\nEnter showtime number: ");
-
     if (choice < 1 || choice > showtimeCount[movieIndex])
     {
-        cout << "Invalid showtime selection." << endl;
+        cout << "Invalid showtime selection.\n";
         return -1;
     }
-
-    cout << "Selected Showtime: "
-         << movieShowtimes[movieIndex][choice - 1] << endl;
-
+    cout << "Selected Showtime: " << movieShowtimes[movieIndex][choice - 1] << endl;
     return choice - 1;
 }
 
-// Feature 10: Add a showtime
-void addShowtime()
+void addShowtime()   //showtime management by admin
 {
     int movieIndex = selectMovie();
-
     if (movieIndex == -1)
     {
         return;
     }
-
     if (showtimeCount[movieIndex] >= MAX_SHOWTIMES)
     {
-        cout << "Maximum showtimes reached." << endl;
+        cout << "Maximum showtimes reached.\n";
         return;
     }
 
@@ -438,69 +396,56 @@ void addShowtime()
 
     if (newTime.empty())
     {
-        cout << "Invalid showtime." << endl;
+        cout << "Invalid showtime."<<endl;
         return;
     }
 
     movieShowtimes[movieIndex][showtimeCount[movieIndex]] = newTime;
-
     showtimeCount[movieIndex]++;
-
     saveMovies();
-
-    cout << "Showtime added successfully!" << endl;
+    cout << "Showtime added successfully!"<<endl;
 }
 
-// Feature 10: Update a showtime
-void updateShowtime()
+void updateShowtime()      //function to update showtime
 {
     int movieIndex = selectMovie();
-
     if (movieIndex == -1)
     {
         return;
     }
-
     displayMovieShowtimes(movieIndex);
 
     int choice = readNumber("\nEnter showtime number to update: ");
-
     if (choice < 1 || choice > showtimeCount[movieIndex])
     {
-        cout << "Invalid showtime number." << endl;
+        cout << "Invalid showtime number.\n";
         return;
     }
-
     string newTime;
-
     cout << "Enter new showtime: ";
     getline(cin, newTime);
 
     if (newTime.empty())
     {
-        cout << "Invalid showtime." << endl;
+        cout << "Invalid showtime.\n";
         return;
     }
-
     movieShowtimes[movieIndex][choice - 1] = newTime;
-
     saveMovies();
 
-    cout << "Showtime updated successfully!" << endl;
+    cout << "Showtime updated successfully!\n";
 }
 
-// Save movie information in a file
-void saveMovies()
+void saveMovies()         //saving movies
 {
     ofstream file("movies.txt");
-
-    if (!file)
+    if (!file.is_open())
     {
-        cout << "File could not be opened." << endl;
+        cout << "File could not be opened.\n";
         return;
     }
 
-    file << "CINEVAULT_V2" << endl;
+    file << "CINEVAULT" << endl;
     file << movieCount << endl;
 
     for (int i = 0; i < movieCount; i++)
@@ -516,168 +461,377 @@ void saveMovies()
         }
     }
 
-    file.close();
+    file.close();          //file is closed!
 }
 
-// Load movie information from a file
 void loadMovies()
 {
     ifstream file("movies.txt");
 
-    if (file)
+    if (file.is_open())
     {
         string fileVersion;
         getline(file, fileVersion);
 
-        if (fileVersion == "CINEVAULT_V2")
+if (fileVersion == "CINEVAULT")
+    {
+     int savedCount;
+
+if (file >> savedCount &&
+    savedCount >= 0 &&
+    savedCount <= MAX_MOVIES)
+     {
+    file.ignore(1000, '\n');
+
+     bool validData = true;
+    movieCount = savedCount;
+
+     for (int i = 0; i < movieCount; i++)
+    {
+     getline(file, movieNames[i]);
+     getline(file, movieGenres[i]);
+
+     if (!(file >> movieDurations[i]))
         {
-            int savedCount;
+    validData = false;
+    break;
+                    }
 
-            if (file >> savedCount &&
-                savedCount >= 0 &&
-                savedCount <= MAX_MOVIES)
+ if (!(file >> showtimeCount[i]))
+    {
+     validData = false;
+     break;
+    }
+
+      file.ignore(1000, '\n');
+
+ if (movieDurations[i] <= 0 ||
+     showtimeCount[i] < 0 ||
+    showtimeCount[i] > MAX_SHOWTIMES)
+    {
+     validData = false;
+     break;
+    }
+
+     for (int j = 0; j < showtimeCount[i]; j++)
+     {
+      getline(file, movieShowtimes[i][j]);
+
+     if (!file)
+     {
+    validData = false;
+     break;
+     }
+    }
+
+    if (!validData)
+    { break;
+     }
+    }
+
+if (validData)
+     {
+     file.close();
+     return;
+     }
+     }
+  }
+
+     file.close();      //file has been closed
+    }
+
+    setDefaultMovies();
+}
+
+// ================= DISPLAY BOOKING RECORDS =================
+
+void displayBookingRecords()
+{
+    ifstream savedRecord("BookingDetails.txt");
+    string details;
+
+    if (savedRecord.is_open())
+    {
+        while (getline(savedRecord, details))
+        {
+            cout << details << endl;
+        }
+        savedRecord.close();
+    }
+    else
+    {
+        cout << "Unable To Open Booking Records!\n";
+    }
+}
+
+// ================= TICKET BOOKING =================
+
+void bookTickets(int movieIndex, int timeIndex)
+{
+    int seatnum;
+    int Seats;
+
+    const int row = 5;
+    const int col = 10;
+
+    int totalSeats[row][col] = {};
+
+    int ticketPrice = 1000;
+    int TotalPrice = 0;
+
+    int BookedSeats[50];
+    int SuccessfullyBooked = 0;
+
+    cout << "\n====== CINEMA TICKET BOOKING SYSTEM ======\n\n";
+
+    // Display all seats
+
+    for (int x = 0; x < row; x++)
+    {
+        for (int y = 0; y < col; y++)
+        {
+            cout << "[A] ";
+            cout << "[" << setw(2) << x * col + y + 1 << "] ";
+        }
+
+        cout << endl;
+    }
+
+    cout << "\nHow many seats do you want to book? ";
+
+    if (!(cin >> Seats))
+    {
+        cout << "Invalid input!\n";
+        cin.clear();
+        cin.ignore(1000, '\n');
+        return;
+    }
+
+    if (Seats < 1 || Seats > 50)
+    {
+        cout << "Invalid number of seats!\n";
+        return;
+    }
+
+    // Select seats
+
+    for (int x = 0; x < Seats; x++)
+    {
+        cout << "\nSelect seat number: ";
+
+        if (!(cin >> seatnum))
+        {
+            cout << "Invalid seat input!\n";
+            cin.clear();
+            cin.ignore();
+            return;
+        }
+
+        if (seatnum < 1 || seatnum > 50)
+        {
+            cout << "Seat not available!\n";
+        }
+        else
+        {
+            int rowIndex = (seatnum - 1) / col;
+            int columnIndex = (seatnum - 1) % col;
+
+            if (totalSeats[rowIndex][columnIndex] == 1)
             {
-                file.ignore(1000, '\n');
+                cout << "This seat is already selected!\n";
+            }
+            else
+            {
+                cout << "Seat successfully booked!\n";
 
-                bool validData = true;
-                movieCount = savedCount;
+                totalSeats[rowIndex][columnIndex] = 1;
 
-                for (int i = 0; i < movieCount; i++)
-                {
-                    getline(file, movieNames[i]);
-                    getline(file, movieGenres[i]);
+                BookedSeats[SuccessfullyBooked] = seatnum;
 
-                    if (!(file >> movieDurations[i]))
-                    {
-                        validData = false;
-                        break;
-                    }
+                SuccessfullyBooked++;
 
-                    if (!(file >> showtimeCount[i]))
-                    {
-                        validData = false;
-                        break;
-                    }
+                TotalPrice = TotalPrice + ticketPrice;
 
-                    file.ignore(1000, '\n');
+                cout << "Current Total Price: "
+                     << TotalPrice << endl;
+            }
+        }
+    }
 
-                    if (movieDurations[i] <= 0 ||
-                        showtimeCount[i] < 0 ||
-                        showtimeCount[i] > MAX_SHOWTIMES)
-                    {
-                        validData = false;
-                        break;
-                    }
+    if (SuccessfullyBooked == 0)
+    {
+        cout << "\nNo seats were booked!\n";
+        return;
+    }
 
-                    for (int j = 0; j < showtimeCount[i]; j++)
-                    {
-                        getline(file, movieShowtimes[i][j]);
+    // Display booking details
 
-                        if (!file)
-                        {
-                            validData = false;
-                            break;
-                        }
-                    }
+    cout << "\n========== BOOKING SUCCESSFUL ==========\n";
 
-                    if (!validData)
-                    {
-                        break;
-                    }
-                }
+    cout << "\nMovie Name: "
+         << movieNames[movieIndex] << endl;
 
-                if (validData)
-                {
-                    file.close();
-                    return;
-                }
+    cout << "Showtime: "
+         << movieShowtimes[movieIndex][timeIndex] << endl;
+
+    cout << "Total Seats Booked: "
+         << SuccessfullyBooked << endl;
+
+    cout << "Booked Seat Numbers: ";
+
+    for (int s = 0; s < SuccessfullyBooked; s++)
+    {
+        cout << BookedSeats[s] << " ";
+    }
+
+    cout << "\nTotal Price: "
+         << TotalPrice << endl;
+
+    // Save booking details in file
+
+    ofstream Record("BookingDetails.txt", ios::app);
+
+    if (Record.is_open())
+    {
+        Record << "Movie Name: "<< movieNames[movieIndex] << endl;
+
+        Record << "Movie Timing: " << movieShowtimes[movieIndex][timeIndex] << endl;
+
+        Record << "Number Of Seats Booked: "<< SuccessfullyBooked << endl;
+
+        Record << "Seat Numbers: ";
+
+        for (int s = 0; s < SuccessfullyBooked; s++)
+        {
+            Record << BookedSeats[s] << " ";
+        }
+
+        Record << endl;
+
+        Record << "Total Price: "
+               << TotalPrice << endl;
+
+        Record << "====================================" << endl;
+
+        Record.close();          //file has been closed
+
+        cout << "\nBooking record saved successfully!\n";
+    }
+    else
+    {
+        cout << "\nUnable to save booking record!\n";
+    }
+
+    // Display final seat status
+
+    cout << "\n========== FINAL SEAT STATUS ==========\n";
+
+    for (int x = 0; x < row; x++)
+    {
+        for (int y = 0; y < col; y++)
+        {
+            if (totalSeats[x][y] == 0)
+            {
+                cout << "[Available] ";
+            }
+            else
+            {
+                cout << "[Booked] ";
             }
         }
 
-        file.close();
+        cout << endl;
     }
-
-    // Reset old or invalid file data to five default movies
-    setDefaultMovies();
 }
-void displayBookingRecords(){
-
-    // =========== Opening Saved Record ===========
-
-   ifstream savedRecord("BookingDetails.txt");
-   string details;
-
-   if(savedRecord.is_open()){
-   
-    while(getline(savedRecord,details)){
-        
-        cout<<details<<endl;
-    }
-
-       savedRecord.close();
-
-   }   else{
-
-        cout<<"Unable To Open Booking Records! ";
-    }
-
-}
-
-
-// Main Function
 
 int main()
-{
+{                                    //main has been started finally!
     int choice1;
+    bool loginSuccessful = false;
+    bool customer = false;
 
-    do
+    // Load movie information
+    loadMovies();
+
+    // Login menu
+    while (!loginSuccessful)
     {
-        cout << "\n========================" << endl;
-        cout << "       CINEVAULT       " << endl;
-        cout << "========================" << endl;
-
-        cout << "1. Customer Registration" << endl;
-        cout << "2. Customer Login" << endl;
-        cout << "3. Admin Login" << endl;
-        cout << "4. Exit" << endl;
-
+        cout << "\n================================\n";
+        cout << "          CINEVAULT             \n";
+        cout << "================================\n";
+        cout << "1. Customer Registration\n";
+        cout << "2. Customer Login\n";
+        cout << "3. Admin Login\n";
+        cout << "4. Exit\n";
         cout << "\nEnter your choice: ";
-        cin >> choice1;
 
-        switch(choice1)
+        if (!(cin >> choice1))
+        {
+            cout << "Invalid input!\n";
+            cin.clear();
+            cin.ignore(1000, '\n');
+            continue;
+        }
+
+        switch (choice1)
         {
             case 1:
                 registration();
                 break;
 
             case 2:
-                customerLogin();
+                customer = customerLogin();
+                if (customer)
+                {
+                    loginSuccessful = true;
+                }
                 break;
 
             case 3:
-                adminLogin();
-        
+                loginSuccessful = adminLogin();
+                customer = false;
                 break;
 
             case 4:
-                cout << "Thank you for using CINEVAULT!" << endl;
-                break;
+                cout << "\nThank you for using CineVault!\n";
+                return 0;
 
             default:
-                cout << "Invalid Choice!" << endl;
+                cout << "\nInvalid choice!\n";
+        }
+    }
+    cin.ignore();
+
+    if (customer)
+    {
+        cout << "\n========== MOVIE SELECTION ==========\n";
+
+        int movieIndex = selectMovie();
+        if (movieIndex == -1)
+        {
+            cout << "Booking cancelled. Invalid movie selection.\n";
+            return 0;
         }
 
-    } while(choice1 != 4);
+        int timeIndex = selectShowtime(movieIndex);
+        if (timeIndex == -1)
+        {
+            cout << "Booking cancelled. Invalid showtime selection.\n";
+            return 0;
+        }
 
-     loadMovies();
+        bookTickets(movieIndex, timeIndex);
 
+        cout << "\nThank you for using CineVault!\n";
+        return 0;
+    }
+
+    // movie management menu for admin only
     int choice = -1;
-    int selectedMovie = -1;
 
     while (choice != 0)
     {
-        cout << "\n========== CINEVAULT ==========\n";
-
+        cout << "\n========== CINEVAULT ADMIN MENU ==========\n";
         cout << "1. Display Available Movies\n";
         cout << "2. Display Movie Names\n";
         cout << "3. Display Movie Details\n";
@@ -687,7 +841,7 @@ int main()
         cout << "7. Select a Movie\n";
         cout << "8. Display Movie Showtimes\n";
         cout << "9. Select a Showtime\n";
-        cout << "10. Admin: Manage Showtimes\n";
+        cout << "10. Manage Showtimes\n";
         cout << "0. Exit\n";
 
         choice = readNumber("\nEnter your choice: ");
@@ -717,28 +871,39 @@ int main()
 
             case 6:
                 removeMovie();
-                selectedMovie = -1;
                 break;
 
             case 7:
-                selectedMovie = selectMovie();
+            {
+                selectMovie();
                 break;
+            }
 
             case 8:
-                displayMovieShowtimes(selectedMovie);
+            {
+                int movieIndex = selectMovie();
+                if (movieIndex != -1)
+                {
+                    displayMovieShowtimes(movieIndex);
+                }
                 break;
+            }
 
             case 9:
-                selectShowtime(selectedMovie);
+            {
+                int movieIndex = selectMovie();
+                if (movieIndex != -1)
+                {
+                    selectShowtime(movieIndex);
+                }
                 break;
+            }
 
             case 10:
             {
                 cout << "\n1. Add Showtime\n";
                 cout << "2. Update Showtime\n";
-
-                int adminChoice =
-                    readNumber("Enter your choice: ");
+                int adminChoice = readNumber("\nEnter your choice: ");
 
                 if (adminChoice == 1)
                 {
@@ -750,198 +915,19 @@ int main()
                 }
                 else
                 {
-                    cout << "Invalid choice." << endl;
+                    cout << "Invalid choice!\n";
                 }
-
                 break;
             }
 
             case 0:
-                cout << "\nThank you for using CineVault!" << endl;
+                cout << "\nThank you for using CineVault!\n";
                 break;
 
             default:
-                cout << "\nInvalid choice. Please try again." << endl;
+                cout << "\nInvalid choice! Please try again.\n";
         }
     }
 
- loadMovies();
-    
-   // displayBookingRecords();
-
-    int seatnum;     //Seat number
-    int Seats;       // number of seats to book
-    int const row = 5;      //No. of Rows 
-    int const col = 10;     //No. of Columns
-    int totalSeats[row][col]={}  ;     // 0 = Available    // 1 = Booked
-    int ticketPrice = 1000;
-    int TotalPrice = 0;
-
-    int movieIndex = selectMovie();
-    if(movieIndex < 0 || movieIndex >=100){
-        cout<<"Invalid Movie Selection!" <<endl;
-        return 0;
-    }
-
-    int timeIndex = selectShowtime( movieIndex);
-    if(timeIndex < 0 || timeIndex >= 5){
-        cout<<"Invalid ShowTime Selection!" <<endl;
-        return 0;
-    }
-
-
-
-    cout<<"\n====== Cinema Ticket Booking System ======\n\n";
-
-    for(int x=0;x<row;x++){
-        for(int y=0;y<col;y++){
-
-            if(totalSeats[x][y]==0){
-                cout<<"[A]";                             // A = Available
-            }                                            // B = Booked
-            else{
-                cout<<"[B]";
-            }
-
-            cout<<" "<<"["<<setw(2)<<x*col+y+1<<"]"<<"    ";
-        
-            
-        } cout<<endl;
-        }  cout<<endl;
-
-
-    cout<<"How many seats you want to book?   ";
-    
-    if(!(cin>>Seats)){
-        cout<<"Invalid Input!"<<endl;
-        return 0;
-    }
-    cout<<endl;
-
-
-    int SeatsToBeBooked = Seats;
-     int BookedSeats[50];
-     int SuccessfullyBooked = 0;
-
-if(SeatsToBeBooked < 1 || SeatsToBeBooked > 50){
-        cout<<"Not Available ";
- }
-
-else{
-    
-    for(int x=0;x<SeatsToBeBooked;x++){
-         cout<<"Select the seat no.   ";          
-         
-         if(!(cin>>seatnum)){
-            cout<<"Invalid Seat Input! "<<endl;
-            return 0;
-         }
-
-
-       
-        if(seatnum<1 || seatnum>50){ 
-             cout<<"Not Available"<<endl<<endl;
-            } 
-    
-        else{
-                 int rowIndex = (seatnum-1) / col ; 
-                 int columnIndex = (seatnum-1) % col ;
-                 int* selectedSeat = &totalSeats[rowIndex][columnIndex];
-
-            if(*selectedSeat ==1){
-                cout<<"Already Booked!"<<endl<<endl;
-                 }  
-    
-            else if(*selectedSeat ==0){
-                cout<<"Successfully Booked! "<<endl;
-                TotalPrice = TotalPrice + ticketPrice;
-                  cout<<"Total Price : "<< TotalPrice<<endl<<endl;
-                  
-                  *selectedSeat = 1;
-
-                  BookedSeats[SuccessfullyBooked] = seatnum;
-                  SuccessfullyBooked ++ ;
-
-           
-                 } 
-            }
-    
-    }   
-
-    if(SuccessfullyBooked ==0){
-        cout<<"No Seats Were Successfully Booked! "<<endl;
-        return 0;
-    }
-
-    cout<<"\n ======= Confirmation Message ========\n";
-    cout<<"Total Seats Booked = "<< SuccessfullyBooked <<endl;
-    cout<<"Total Price = "<<TotalPrice <<endl<<endl;
-
-
-
-
-    cout<<"\n========= BOOKING SUCCESSFUL ===========\n\n";
-
-    cout<<"\n============ DETAILS ============\n\n ";          //displaying booking records
-    
-    cout<< left << setw(20) << "Movie Name" << ": " <<movieNames[movieIndex]<<endl;
-    cout<< left << setw(20) << " Timing" << " : " <<movieShowtimes[movieIndex][timeIndex]<<endl;
-    cout<< left << setw(20) << " Total Seats Booked" <<" : " <<SuccessfullyBooked<<endl;
-    
-  for(int s=0;s<SuccessfullyBooked;s++){
-                 cout<< left << setw(20) << " Seat Number" <<" : " <<BookedSeats[s]<<endl;
-                     }
-
-    cout<< left << setw(20) << " Total Price" <<" : " <<TotalPrice<<endl<<endl;
-
-
-
-
-    //"========= Saving Booking Records =========="
-     
-    ofstream Record("BookingDetails.txt", ios::app);
-
-    if(Record.is_open()){
-      
-    
-    Record<<"Movie Name : " << movieNames[movieIndex] <<endl;
-    Record<<"Movie Timing : "<< movieShowtimes[movieIndex][timeIndex] <<endl;
-    Record<<"Number Of Seats Booked : "<< SuccessfullyBooked <<endl;
-
-     for(int s=0;s<SuccessfullyBooked;s++){
-                 Record<<"Seat Numbers : "<<BookedSeats[s]<<endl;
-                     }
-
-    Record<<"Total Price : " << TotalPrice <<endl;
-    Record<<"========================================" <<endl <<endl;
-
-    Record.close();
-
-    }
-
-    else{
-        cout<<"Unable To Save Booking Record! "<<endl;
-    }
-
-
-   // ============= Records Saved ================
-
-
-                                         //maintaining sequence
-    for(int x=0;x<row;x++){
-        for(int y=0;y<col;y++){ 
-
-            if(totalSeats[x][y]==0){
-                cout<<left<<setw(14)<<"[Available]   ";
-
-            }else{
-                cout<<left<<setw(14)<<"[Booked]   ";
-            }
-        } cout<<endl;
-        }  cout<<endl;
-
-        cout<<"\n ========= THANK YOU! =========\n";
-    
-
     return 0;
-}}
+}
