@@ -7,7 +7,7 @@
 - **User Management:** Customer registration and admin access.
 - **Movie Management:** Add, update, search, and manage movies and showtimes.
 - **Smart Booking:** Interactive seat selection and automatic fare calculation.
-- **Booking Control:** Ticket reservations, cancellations, and booking records.
+- **Booking Control:** Ticket reservations and booking records.
 - **Data Management:** Reliable file handling for storing information.
 - 
 ### Technologies & Concepts
